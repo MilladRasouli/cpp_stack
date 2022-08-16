@@ -1,28 +1,45 @@
 #include <iostream>
-#include <unordered_map>
-#include <unordered_set>
-using namespace std;
-int main()
-{
+#include <map>
+#include <string>
+#include <vector>
 
-    std::unordered_set<int> list;
+using namespace std::string_literals;
 
-    for (auto& i : { 33,1,0,5,7 }) {
-        list.insert(i);
+struct MyData {
+    int age;
+    std::string name;
+
+    MyData(int age, std::string name) : age(age), name(name)
+    {
+        std::cout << "MyData::MyData(int, std::string)\n";
     }
 
-    auto number = 10;
-    auto result = list.find(number);
-    std::cout << number << " " << *result << "\n";
-    // write all data in console
-    std::copy(list.begin(), list.end(), std::ostream_iterator<int>(std::cout," "));
+    MyData(const MyData& myData) : age(myData.age), name(myData.name)
+    {
+        std::cout << "MyData::MyData(const MyData&)\n";
+    }
 
-    /*
-    for number 10 results are the following:
-        
-        10 0
-        1 33 0 5 7
+    MyData(MyData&& myData) noexcept :
+        age(std::move(myData.age)), name(std::move(myData.name))
+    {
+        std::cout << "MyData::MyData(MyData&&)\n";
+    }
 
-    */
-    return 0;
+    bool operator<(const MyData& myData) const
+    {
+        return age < myData.age
+            || (age == myData.age && name < myData.name);
+    }
+};
+
+#define DEBUG(...) std::cout << "Exec: " #__VA_ARGS__ << ";\n"; __VA_ARGS__ 
+
+int main()
+{
+    DEBUG(std::map<MyData, std::vector<std::string>> studentClasses);
+    DEBUG(studentClasses.emplace(MyData{ 32, "SJ"s }, std::vector<std::string>{ "working" }));
+    DEBUG(studentClasses.emplace<MyData>({ 32, "SJ"s }, std::vector<std::string>{ "working" }));
+    DEBUG(studentClasses.emplace(std::piecewise_construct,
+        std::forward_as_tuple(32, "SJ"s),
+        std::forward_as_tuple(std::vector<std::string>{ "working"s })));
 }
