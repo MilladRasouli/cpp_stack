@@ -1,28 +1,28 @@
 #include <iostream>
-#include<vector>
-#include <stdio.h>
-#include <stdlib.h>
-#include<string>
-#include <thread>
-
-typedef int (*call_back)(int, int);
-using call_back2 = int(*)(int, int);
-
-
-auto add(int a,int b)->int {
-    return a + b;
-}
+#include <unordered_map>
+#include <unordered_set>
 using namespace std;
-int main(void)
+int main()
 {
-    call_back cb = &add;
-    call_back2 cb2 = &add;
 
-    int a = cb(23, 54);
-    int b = cb2(54,55);
-    std::cout << a << "\n";
-    std::cout << b << "\n";
+    std::unordered_set<int> list;
 
+    for (auto& i : { 33,1,0,5,7 }) {
+        list.insert(i);
+    }
 
+    auto number = 10;
+    auto result = list.find(number);
+    std::cout << number << " " << *result << "\n";
+    // write all data in console
+    std::copy(list.begin(), list.end(), std::ostream_iterator<int>(std::cout," "));
+
+    /*
+    for number 10 results are the following:
+        
+        10 0
+        1 33 0 5 7
+
+    */
     return 0;
 }
