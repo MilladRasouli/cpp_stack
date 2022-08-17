@@ -1,43 +1,46 @@
 #include <iostream>
-#include <string>
-#include <vector>
 
-
-class MyData {
-
-public:
-    int age;
-    std::string name;
-
-    MyData(int age, std::string name) : age(age), name(name)
-    {
-        std::cout << "MyData::MyData(int, std::string)\n";
-    }
-
-    MyData(const MyData& myData) : age(myData.age), name(myData.name)
-    {
-        std::cout << "MyData::MyData(const MyData&)\n";
-    }
-
-    MyData(MyData&& myData)
-        :age(std::move(myData.age)), name(std::move(myData.name))
-    {
-        std::cout << "MyData::MyData(MyData&&)\n";
-    }
-
-    ~MyData() {
-        std::cout << "MyData::~MyData()\n";
-    }
-
+struct val {
+    int a;
+    double b;
+    char c;
 };
-
-#define DEBUG(...) std::cout << "Exec: " #__VA_ARGS__ << ";\n"; __VA_ARGS__ 
 
 int main()
 {
+    /* for method 1 to 3
+    val v{10,5.21,'q'};
+    */
     
-    DEBUG(std::vector<MyData> sb1);
-    sb1.reserve(2);
-    DEBUG(sb1.emplace_back(32, "SJ" ));
-    DEBUG(sb1.emplace_back(42, "SJ" ));
+    /* Method 1
+    auto func = [pt = v]() {
+        std::cout << pt.a << " " << pt.b << " " << pt.c << "\n";
+    };*/
+
+    /* Method 2
+    auto func = [pt = &v]() {
+        pt->a = 50;
+        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
+    };*/
+
+    /* Method 3
+    auto func = [pt = std::make_unique<val>(v)]() {
+        pt->a = 50;
+        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
+    };
+    */
+
+
+    std::unique_ptr<val> v(new val{ 14,15.23,'t' });
+    
+    auto func = [pt = std::move(v)]() {
+        pt->a = 50;
+        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
+    };
+    func();
+    
+    /* For method 3 or later */
+    v->a = 20;
+    
+    std::cout << v->a << " " << v->b << " " << v->c << "\n";
 }
