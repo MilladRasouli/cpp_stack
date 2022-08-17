@@ -1,11 +1,11 @@
 #include <iostream>
-#include <map>
 #include <string>
 #include <vector>
 
-using namespace std::string_literals;
 
-struct MyData {
+class MyData {
+
+public:
     int age;
     std::string name;
 
@@ -19,27 +19,25 @@ struct MyData {
         std::cout << "MyData::MyData(const MyData&)\n";
     }
 
-    MyData(MyData&& myData) noexcept :
-        age(std::move(myData.age)), name(std::move(myData.name))
+    MyData(MyData&& myData)
+        :age(std::move(myData.age)), name(std::move(myData.name))
     {
         std::cout << "MyData::MyData(MyData&&)\n";
     }
 
-    bool operator<(const MyData& myData) const
-    {
-        return age < myData.age
-            || (age == myData.age && name < myData.name);
+    ~MyData() {
+        std::cout << "MyData::~MyData()\n";
     }
+
 };
 
 #define DEBUG(...) std::cout << "Exec: " #__VA_ARGS__ << ";\n"; __VA_ARGS__ 
 
 int main()
 {
-    DEBUG(std::map<MyData, std::vector<std::string>> studentClasses);
-    DEBUG(studentClasses.emplace(MyData{ 32, "SJ"s }, std::vector<std::string>{ "working" }));
-    DEBUG(studentClasses.emplace<MyData>({ 32, "SJ"s }, std::vector<std::string>{ "working" }));
-    DEBUG(studentClasses.emplace(std::piecewise_construct,
-        std::forward_as_tuple(32, "SJ"s),
-        std::forward_as_tuple(std::vector<std::string>{ "working"s })));
+    
+    DEBUG(std::vector<MyData> sb1);
+    sb1.reserve(2);
+    DEBUG(sb1.emplace_back(32, "SJ" ));
+    DEBUG(sb1.emplace_back(42, "SJ" ));
 }
