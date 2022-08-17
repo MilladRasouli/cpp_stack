@@ -1,4 +1,5 @@
 #include <iostream>
+#include <memory>
 
 struct val {
     int a;
@@ -8,39 +9,13 @@ struct val {
 
 int main()
 {
-    /* for method 1 to 3
-    val v{10,5.21,'q'};
-    */
-    
-    /* Method 1
-    auto func = [pt = v]() {
-        std::cout << pt.a << " " << pt.b << " " << pt.c << "\n";
-    };*/
+    auto v = std::make_unique<val>(std::move<val>({ 2, 1.2, 'e' }));
 
-    /* Method 2
-    auto func = [pt = &v]() {
-        pt->a = 50;
-        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
-    };*/
+    std::unique_ptr<val> b(new val{3,8.1,'o'});
 
-    /* Method 3
-    auto func = [pt = std::make_unique<val>(v)]() {
-        pt->a = 50;
-        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
-    };
-    */
+    std::unique_ptr<val> c{std::move(b)};
 
-
-    std::unique_ptr<val> v(new val{ 14,15.23,'t' });
-    
-    auto func = [pt = std::move(v)]() {
-        pt->a = 50;
-        std::cout << pt->a << " " << pt->b << " " << pt->c << "\n";
-    };
-    func();
-    
-    /* For method 3 or later */
-    v->a = 20;
-    
-    std::cout << v->a << " " << v->b << " " << v->c << "\n";
+    for (auto &i : {*c,*v}) {
+        std::cout << i.a << " " << i.b << " " << i.c << "\n";
+    }
 }
