@@ -1,21 +1,34 @@
+// C++ program for the coloring the
+// background and text with
+// different color
 #include <iostream>
-#include <memory>
 
-struct val {
-    int a;
-    double b;
-    char c;
-};
+// Header file to change color of
+// text and background
+#include <windows.h>
+using namespace std;
 
+// Driver Code
 int main()
 {
-    auto v = std::make_unique<val>(std::move<val>({ 2, 1.2, 'e' }));
+	// Color of the console
+	HANDLE console_color;
+	console_color = GetStdHandle(
+		STD_OUTPUT_HANDLE);
 
-    std::unique_ptr<val> b(new val{3,8.1,'o'});
+	// Print different colors from 1
+	// to 50 on the output screen
+	for (int P = 1; P < 50; P++) {
 
-    std::unique_ptr<val> c{std::move(b)};
+		// P is color code of the
+		// corresponding color
+		SetConsoleTextAttribute(
+			console_color, P);
 
-    for (auto &i : {*c,*v}) {
-        std::cout << i.a << " " << i.b << " " << i.c << "\n";
-    }
+		// Print Statement
+		cout << P << " Hello Geeks, "
+			<< "good night!!!";
+	}
+
+	return 0;
 }
